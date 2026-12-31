@@ -19,7 +19,8 @@ OpenDBTable/
 │   └── query/            what to run, and whether it may change data
 ├── docs/
 │   ├── architecture.md   this page
-│   └── decisions/        technical choices
+│   ├── decisions/        technical choices
+│   └── specs/            drafts of the product specs
 ├── assets/readme/        README artwork
 ├── .github/              issue and pull request templates
 └── workspace.blood       workspace members and compiler version
@@ -62,3 +63,5 @@ apps/opendbtable  ──▶  connection.memory  ──▶  connection.manage  �
 - Which engines come first.
 
 Each of these should be settled by a [decision](decisions/README.md) before code depends on it.
+
+The draft [product specs](specs/README.md) propose an answer to most of them. These stay proposals until a decision record accepts them.
