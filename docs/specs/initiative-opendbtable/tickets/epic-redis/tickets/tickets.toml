@@ -1,0 +1,49 @@
+# Stories of E05, in build order. See ../epic-redis.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A person connects to a local Redis server and lists its keys"
+description = "A person tests a connection, opens it, and browses keys, while a remote address is refused with a reason. The repository owner first approves the download of Blood's own `redis` package and a local Redis server for the tests."
+verify = "Test a running server, a stopped one, a wrong password, and a remote address: four different messages, and no packet leaves for the remote one. A name that a hosts file maps to 127.0.0.1 is refused too. List 1,000,000 keys while the window stays usable."
+covers = ["E05-REQ-01", "E05-REQ-02", "E05-REQ-03", "E05-REQ-04", "E05-REQ-05", "E05-REQ-06", "E05-REQ-07", "E05-REQ-08", "E05-REQ-09", "E05-REQ-17", "E05-REQ-18"]
+okrs = ["OKR-2", "OKR-5"]
+invariants = ["INV-1", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = ["1.2", "2.1"]
+hitl = true
+risk = "high"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#connection-form", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#file-session", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-1, AD-2, AD-5, AD-8, AD-10, AD-12)"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person reads the value of a key"
+description = "A person reads each common Redis type page by page, and understands when a key has gone or has an unknown type."
+verify = "Open one key of each of the six types and compare with `redis-cli`. Open a key that expires in the meantime: the app says that it no longer exists."
+covers = ["E05-REQ-10", "E05-REQ-11", "E05-REQ-12"]
+okrs = []
+invariants = ["INV-1", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#data-grid", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-3, AD-5)"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A person chooses where their password is kept"
+description = "A password is remembered by the operating system or used once, and never appears in a file, a message, or the history."
+verify = "Remember a password, restart, and connect without typing it. Search the app's folder for the password: no match. Delete the connection: the password is gone from the credential store."
+covers = ["E05-REQ-13", "E05-REQ-14", "E05-REQ-15", "E05-REQ-16"]
+okrs = []
+invariants = ["INV-1", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = [1]
+hitl = false
+risk = "high"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#connection-form", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#tone-of-voice", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-7)"]
+refine = true

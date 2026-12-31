@@ -1,0 +1,33 @@
+# Stories of E02, in build order. See ../epic-saved-connections.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A person saves a connection and finds it after a restart"
+description = "A saved connection survives a restart, a failed write, a damaged file, and a second running copy of the app."
+verify = "Save two connections, quit, start again: both are listed and open. Replace the connections file with random text: the app says why it cannot read it and does not change it."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-09", "E02-REQ-10", "E02-REQ-11", "E02-REQ-12"]
+okrs = []
+invariants = ["INV-1", "INV-4", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = ["1.1"]
+hitl = false
+risk = "medium"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#information-architecture", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#saved-connections", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-6, AD-10)"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person tidies the list of connections"
+description = "A person renames, moves, orders, and deletes connections, and tells apart two that share a name."
+verify = "Rename one connection to the name of another: both stay, with their locations shown. Reorder, delete one, restart: the order holds and the database file still exists."
+covers = ["E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08"]
+okrs = []
+invariants = ["INV-1", "INV-4", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = [1]
+hitl = false
+risk = "low"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#saved-connections", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#tone-of-voice", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-6)"]
+refine = true

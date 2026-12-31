@@ -1,0 +1,108 @@
+# Epics of the initiative, in build order. See initiative-opendbtable.md.
+
+[[epic]]
+id = 1
+slug = "epic-open-sqlite"
+title = "Open a SQLite file and read it"
+description = "A person with a SQLite file sees its first rows within the OKR-1 Good band, and the file is unchanged afterwards."
+covers = ["CAP-1", "CAP-2", "CAP-3", "CAP-14"]
+okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5"]
+
+[[epic]]
+id = 2
+slug = "epic-saved-connections"
+title = "Keep saved connections"
+description = "A person returns to a database in one action, and no failure ever costs them their list."
+covers = ["CAP-4"]
+okrs = ["OKR-4"]
+after = [{ epic = 1, needs = "a session that opens from a file location" }]
+
+[[epic]]
+id = 3
+slug = "epic-sql-queries"
+title = "Write, run, and stop SQL queries"
+description = "A person answers their own question with SQL, and a slow or wrong query never costs them the app or their data."
+covers = ["CAP-5", "CAP-6"]
+okrs = ["OKR-2", "OKR-3", "OKR-4"]
+after = [{ epic = 1, needs = "the session, the driver contract, and the data grid" }]
+
+[[epic]]
+id = 4
+slug = "epic-explore-data"
+title = "Filter, sort, and inspect data"
+description = "A person who does not know SQL finds a given row in a large table."
+covers = ["CAP-3", "CAP-7"]
+okrs = ["OKR-2"]
+after = [{ epic = 1, needs = "the data grid and the page reader" }]
+
+[[epic]]
+id = 5
+slug = "epic-redis"
+title = "Connect to a Redis server"
+description = "A person browses a Redis database with the same habits as a SQLite file, and their password never reaches a file."
+covers = ["CAP-2", "CAP-3", "CAP-8", "CAP-9", "CAP-14"]
+okrs = ["OKR-2", "OKR-5"]
+after = [{ epic = 1, needs = "the session, the driver contract, and the grid" }, { epic = 2, needs = "the saved connections file" }]
+
+[[epic]]
+id = 6
+slug = "epic-safe-editing"
+title = "Change data with confirmation"
+description = "A person corrects data without fear: nothing changes before they confirm, and a failure leaves the data as it was."
+covers = ["CAP-10"]
+okrs = ["OKR-2"]
+after = [{ epic = 3, needs = "the query view" }, { epic = 4, needs = "the inspection panel" }]
+
+[[epic]]
+id = 7
+slug = "epic-install"
+title = "Install the app and trust it"
+description = "A person who has never seen the project installs the app and answers a first question within the OKR-4 Good band."
+covers = ["CAP-11"]
+okrs = ["OKR-4"]
+after = [{ epic = 2, needs = "the connections file that must survive an update" }, { epic = 3, needs = "the query view used in the sessions" }, { epic = 5, needs = "the first NoSQL engine and stored secrets" }, { epic = 6, needs = "safe editing" }]
+
+[[epic]]
+id = 8
+slug = "epic-encrypted-connections"
+title = "Reach remote servers safely"
+description = "A person reaches a remote database, and no one on the way can read or change the traffic."
+covers = ["CAP-8", "CAP-12"]
+okrs = ["OKR-5"]
+after = [{ epic = 5, needs = "the connection form, the test, and stored secrets" }]
+
+[[epic]]
+id = 9
+slug = "epic-postgresql"
+title = "Connect to a PostgreSQL server"
+description = "A person uses the same habits on a file and on a server, and OKR-5 reaches its Good band."
+covers = ["CAP-2", "CAP-3", "CAP-5", "CAP-8", "CAP-14"]
+okrs = ["OKR-5", "OKR-2", "OKR-3"]
+after = [{ epic = 3, needs = "the query view and Stop" }, { epic = 5, needs = "the connection form, the test, and stored secrets" }, { epic = 8, needs = "an accepted cryptography library, which sign-in needs even without encryption" }]
+
+[[epic]]
+id = 10
+slug = "epic-import-export"
+title = "Move data in and out"
+description = "A person takes data to another tool and back without losing a value."
+covers = ["CAP-13"]
+okrs = ["OKR-2"]
+after = [{ epic = 4, needs = "filters and selection" }, { epic = 6, needs = "confirmed writes" }]
+
+[[epic]]
+id = 11
+slug = "epic-all-platforms"
+title = "Work on macOS, Windows, and Linux"
+description = "A person finds the same features and the same safety on each of the three systems."
+covers = ["CAP-9", "CAP-15"]
+okrs = ["OKR-4", "OKR-1", "OKR-2"]
+after = [{ epic = 1, needs = "the first complete window" }, { epic = 5, needs = "the storage of secrets on the first platform" }]
+
+[[epic]]
+id = 12
+slug = "epic-more-engines"
+title = "Grow the list of engines"
+description = "Adding an engine no longer needs a change to the screens or to the other engines, and OKR-5 reaches its Excellent band."
+covers = ["CAP-14"]
+okrs = ["OKR-5"]
+after = [{ epic = 8, needs = "encrypted connections, which most servers need" }, { epic = 9, needs = "a driver contract proven on three different engines" }]

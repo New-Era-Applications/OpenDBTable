@@ -1,0 +1,18 @@
+# Stories of E08, in build order. See ../epic-encrypted-connections.md.
+# Only the first entry is known; the others are written when the epic starts.
+
+[[entry]]
+id = 1
+type = "spike"
+title = "Choose a cryptography library that deserves trust"
+description = "A trial connects to test servers with valid and invalid certificates through `tls.awslc`, and an experienced reviewer reads the result."
+verify = "A report lists each certificate case with its result, and a decision record accepts or rejects the library."
+covers = []
+okrs = ["OKR-5"]
+invariants = ["INV-5"]
+context = ["docs/specs/initiative-opendbtable/architecture.md"]
+after = []
+hitl = true
+risk = "high"
+references = ["architecture — docs/specs/initiative-opendbtable/architecture.md (AD-8)"]
+refine = true

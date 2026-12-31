@@ -1,0 +1,49 @@
+# Stories of E01, in build order. See ../epic-open-sqlite.md.
+
+[[entry]]
+id = 3
+type = "spike"
+title = "Find out how a long SQLite statement can be stopped"
+description = "A short trial shows what happens when Stop arrives during a large sort, a join without an index, and a count, and picks the way to meet OKR-3. The repository owner first approves the download of Blood's own `bsqlite` package."
+verify = "A short report gives, for the three queries: the time to stop, the memory and the lock still held afterwards, and what happens when the app quits or reopens the file meanwhile. AD-2 is confirmed or changed."
+covers = []
+okrs = ["OKR-3"]
+invariants = []
+context = ["docs/specs/initiative-opendbtable/architecture.md"]
+after = []
+hitl = true
+risk = "high"
+references = ["architecture — docs/specs/initiative-opendbtable/architecture.md (AD-2)"]
+refine = true
+
+[[entry]]
+id = 1
+type = "story"
+title = "A person opens a SQLite file and sees its tables"
+description = "A person picks a SQLite file and sees its tables and views, or a clear reason why it cannot be opened. The repository owner first approves the download of Blood's own `ui` and `ui.desktop` packages."
+verify = "Open the sample file: its tables and views appear by name. Then open a text file, an empty database, and a locked file: each gives its own message. The checksum of the sample file is the same before and after."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-12", "E01-REQ-16"]
+okrs = ["OKR-5"]
+invariants = ["INV-1", "INV-3", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = [3]
+hitl = true
+risk = "high"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#information-architecture", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#file-session", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#tone-of-voice", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-1, AD-2, AD-3, AD-4, AD-9, AD-10, AD-12)"]
+refine = false
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person reads a table page by page"
+description = "A person selects a table, sees its structure, and scrolls through its rows without the window freezing. The benchmark that measures OKR-1 and OKR-2 ships with this story."
+verify = "Open the largest table of the 1 GB reference file, scroll past row 1,000, and compare three rows with another SQLite tool. The benchmark prints a time to first rows and a longest frame gap inside the Passable band."
+covers = ["E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-11", "E01-REQ-13", "E01-REQ-14", "E01-REQ-15", "E01-REQ-17", "E01-REQ-18", "E01-REQ-19", "E01-REQ-20", "E01-REQ-21"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-3", "INV-6", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = [1]
+hitl = false
+risk = "high"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#data-grid", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#accessibility-floor", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-2, AD-3, AD-4, AD-10, AD-12)"]
+refine = false

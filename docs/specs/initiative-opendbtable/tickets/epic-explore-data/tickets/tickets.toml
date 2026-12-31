@@ -1,0 +1,33 @@
+# Stories of E04, in build order. See ../epic-explore-data.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A person finds rows with filters and sorting"
+description = "A person narrows a large table to the rows they need, and always sees which filters are active."
+verify = "On the reference table, combine two filters and a sort: the rows match the same query run in another SQLite tool. A value that contains a quote and a semicolon is found, not run."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-11"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-3", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = ["1.2"]
+hitl = false
+risk = "medium"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#data-grid", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#state-patterns", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-1, AD-2, AD-3, AD-5)"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person inspects and copies a value"
+description = "A person reads a long text, a JSON value, or the size of a binary value in full, and copies cells to another app."
+verify = "Open a 5 MB text cell, then a 20 MB one: the first is complete, the second is marked as partial. Copy four cells into a spreadsheet: they land in four cells."
+covers = ["E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-12"]
+okrs = []
+invariants = ["INV-1", "INV-3", "INV-7", "INV-8"]
+context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]
+after = ["1.2"]
+hitl = false
+risk = "low"
+references = ["design — docs/specs/initiative-opendbtable/ux/DESIGN.md", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#data-grid", "design — docs/specs/initiative-opendbtable/ux/EXPERIENCE.md#accessibility-floor", "architecture — docs/specs/initiative-opendbtable/architecture.md (AD-3)"]
+refine = true
