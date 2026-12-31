@@ -37,7 +37,7 @@ A person who does not know SQL finds a given row in a large table.
 
 ## Requirements
 
-- **E04-REQ-01 — Sort the whole table:** WHEN a person sorts by a column, OpenDBTable shall ask the engine for the rows in that order and show the first page again.
+- **E04-REQ-01 — Sort the whole table:** WHEN a person sorts by a column, OpenDBTable shall ask the engine for the rows in that order, one page at a time, and show the first page again.
 - **E04-REQ-02 — Filter rows:** WHEN a person applies filters, OpenDBTable shall show only the rows that match all of them.
 - **E04-REQ-03 — Offer clear conditions:** OpenDBTable shall offer the conditions equals, does not equal, contains, is less than, is greater than, is NULL, and is not NULL.
 - **E04-REQ-04 — Keep values apart from commands:** OpenDBTable shall pass filter values to the engine as bound values, never as query text.
@@ -81,4 +81,4 @@ A person who does not know SQL finds a given row in a large table.
 ## Notes
 
 - Assumption: conditions joined by AND cover most searches.
-- Assumption: sorting a very large table without an index can be slow; Stop from E03 applies when both epics are present.
+- Result 2027-01-01: the engine refuses to sort 1 million rows at once, but gave the first 200 of 2.5 million in 0.4 s. Each page of a sort is therefore a request of its own (AD-4).

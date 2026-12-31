@@ -4,7 +4,7 @@
 id = 3
 type = "spike"
 title = "Find out how a long SQLite statement can be stopped"
-description = "A short trial shows what happens when Stop arrives during a large sort, a join without an index, and a count, and picks the way to meet OKR-3."
+description = "A short trial shows what happens when Stop arrives during a large sort, a join without an index, and a count, and picks the way to meet OKR-3. Done on 2027-01-01: see trial-stop.md in the folder of the epic."
 verify = "A short report gives, for the three queries: the time to stop, the memory and the lock still held afterwards, and what happens when the app quits or reopens the file meanwhile. AD-2 is confirmed or changed."
 covers = []
 okrs = ["OKR-3"]

@@ -99,5 +99,6 @@ A person with a SQLite file sees its first rows within the OKR-1 Good band, and 
 ## Notes
 
 - Proposed 2026-12-31: the read-only path uses the `bsqlite` reader directly, because `sql.sqlite.Open` opens the file as a writer and switches it to WAL (AD-4).
+- Result 2027-01-01: the [trial about stopping a query](trial-stop.md) led to AD-2 as it is now: queries and views run in a separate process. The repository owner accepted it the same day.
 - Assumption: a page of 200 rows and a preview of 1,000 characters suit most tables; the benchmark confirms or corrects both.
 - Assumption: opening a file in WAL mode that another program uses may change its `-shm` file, which holds locks and not data.

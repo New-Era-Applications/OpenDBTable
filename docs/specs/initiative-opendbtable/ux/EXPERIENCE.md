@@ -161,6 +161,8 @@ The screen has the list on the left and the details of the selected connection o
 | Cannot open | The reason in one sentence, then "Details" | Open another, copy the details |
 | Stopped | "Stopped after 12 s." | Run again, edit |
 | Not supported yet | "OpenDBTable does not support this part of SQLite yet." The feature is named when it is known | Edit, copy the details |
+| Too large for the engine | "This query is correct, but it needs more than OpenDBTable can hold." | Add a condition or a limit, copy the details |
+| Query failed | "The query ended without an answer. Your data has not changed." | Run again, edit |
 | No longer current | The loaded rows, dimmed, under "The file changed or moved." | Reopen |
 | Connection lost | The loaded rows, dimmed, under "The connection was lost." | Reopen |
 | Secret refused | "The system did not allow access to the saved password." | Type it for this session |
@@ -211,7 +213,7 @@ Plain, exact, and calm. The app speaks to an adult who is busy.
 2. He runs a query with two joins. After ten seconds he presses Stop.
 3. **The moment that counts:** the window answers at once, and his text is still there.
 4. He adds a condition and runs it again. A week later, he finds it in the history.
-5. *If it fails:* the engine does not stop. The app leaves that query behind and says so; his text and his data are safe.
+5. *If it fails:* the engine refuses a join that is too large. The app says that the limit is its own and suggests a narrower query; his text is safe.
 
 ### Aïcha checks a cache (UJ-3)
 

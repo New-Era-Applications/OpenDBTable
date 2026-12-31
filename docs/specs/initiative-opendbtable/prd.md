@@ -297,7 +297,8 @@ Contributors add engines from the README's list of goals, one package at a time,
 | --- | --- | --- |
 | Blood is early pre-alpha and its packages change | Rewrites at each version | One pinned version; engine and window packages used in one place each (AD-9, AD-13) |
 | The window library cannot carry a fast data grid | The whole plan | E01 meets it first, with a benchmark |
-| A long step in the SQLite engine cannot be stopped | OKR-3 | A spike before the first story of E01; the query can be abandoned without losing the session |
+| A long step in the SQLite engine cannot be interrupted | OKR-3 | Settled by a [trial](tickets/epic-open-sqlite/trial-stop.md): each query runs in a separate process, which Stop ends (AD-2). Measured on Linux only |
+| The SQLite engine refuses large sorts and joins | Trust, and the use of large files | Sorting asks for one page at a time; the app says that the limit is its own |
 | The SQLite engine refuses some valid files and queries, such as `WITH RECURSIVE` | Trust: a person thinks that their query is wrong | The app says that the limit is its own; the list of limits is public. If too many people meet one, the native SQLite library becomes an option |
 | A defect in the SQLite engine damages a file | Data loss, and the end of trust | Reading uses a reader that cannot write; the tests of E06 stop the process at random moments |
 | Cryptography is not audited | Leaked secrets | Remote servers stay refused until E08 (INV-5) |

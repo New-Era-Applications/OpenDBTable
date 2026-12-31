@@ -36,7 +36,7 @@ This spine serves the [PRD](prd.md) and the [initiative ticket](initiative-opend
 - **INV-1 to INV-3, read-only:** the guard is in the driver, not in the screen.
 - **INV-4 and INV-5, secrets and encryption:** one place for each, chosen when the app starts.
 
-Two decisions are already accepted: [Blood](../../decisions/0001-use-blood.md) and [Clean Architecture](../../decisions/0002-clean-architecture.md). The five rules of [Architecture](../../architecture.md#rules) stay in force; AD-7 proposes to change the third.
+Three decisions are already accepted: [Blood](../../decisions/0001-use-blood.md), [Clean Architecture](../../decisions/0002-clean-architecture.md), and [queries in a separate process](../../decisions/0003-run-queries-in-a-process.md). The five rules of [Architecture](../../architecture.md#rules) stay in force; AD-7 proposes to change the third.
 
 ## Coupling radar
 
@@ -51,13 +51,15 @@ Two decisions are already accepted: [Blood](../../decisions/0001-use-blood.md) a
 
 ## Design paradigm and boundaries
 
-Clean Architecture, with database work in tasks of its own, away from the window. Dependencies point inward: the app knows the drivers, the drivers know the contract, and the contract knows no engine.
+Clean Architecture, with database work away from the window: browsing in a task, queries in a second process. Dependencies point inward: the app knows the drivers, the drivers know the contract, and the contract knows no engine.
 
 ```mermaid
 flowchart LR
     app["apps/opendbtable<br>window and choice of adapters"] --> screen["pkg/screen<br>state of the screens"]
     app --> sqlite["pkg/driver/sqlite"]
     app --> redis["pkg/driver/redis"]
+    app --> process["pkg/session/process<br>link with the query process"]
+    process --> session
     app --> file["pkg/connection/file"]
     app --> keychain["pkg/credentials/system"]
     screen --> session["pkg/session<br>use cases of an open connection"]
@@ -72,13 +74,13 @@ flowchart LR
     driver --> query["pkg/query"]
 ```
 
-`screen`, `session`, `driver/sqlite`, `driver/redis`, `connection/file`, and `credentials/system` do not exist yet. The epic that needs one creates it.
+`screen`, `session`, `session/process`, `driver/sqlite`, `driver/redis`, `connection/file`, and `credentials/system` do not exist yet. The epic that needs one creates it.
 
 **How the OKRs are measured:** the benchmark is a mode of the app. It drives the same window and the same drivers, and it reports only to the person who starts it (AD-12).
 
 ## Invariants and decisions
 
-Every decision below is a proposal until the repository owner accepts it. AD-2 also waits for the result of a trial, the first entry of E01.
+Every decision below is a proposal until the repository owner accepts it. AD-2 is accepted.
 
 ### AD-1 — One driver contract, with declared abilities
 
@@ -87,12 +89,15 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 - **Rule:** every driver shall provide the same small core: open, list entries, describe an entry, read a page, close. A driver shall declare every other ability (run a query, filter, sort, write) as data, and the screens shall show only declared abilities. No package outside `pkg/driver/<engine>` and the app root shall name an engine in its code.
 - **Why:** 150 goals cannot each have their own screens, and a contract that lists every feature would be false for most engines.
 
-### AD-2 — One task for each connection to the engine
+### AD-2 — A task to browse, a process for each query
 
+- **Status:** accepted on 2027-01-01 by [decision 0003](../../decisions/0003-run-queries-in-a-process.md).
 - **Binds:** E01, E03, E04, E05, E06, E09
-- **Prevents:** a frozen window (OKR-2), two threads on one connection, and a Stop that waits for the engine (OKR-3).
-- **Rule:** a session shall have one task to browse and, while a query runs, a second one with its own connection to run it. Each task alone shall hold its connection. The screens shall send messages to the tasks and receive messages; they shall never call a driver. Each request shall carry a number, and the screens shall ignore an answer whose number is no longer expected. On Stop, the task shall end between two rows; after 250 ms without an answer, the session shall abandon that task and its connection, keep everything else, and open a new connection for the next request. Tasks shall belong to the app and not to a screen, so that an abandoned one cannot block a screen that closes. At most two abandoned tasks shall exist; beyond that, the app shall ask the person to restart it. Quitting shall not wait for an abandoned task. A task that applies changes shall never be abandoned: it shall look for a Stop just before it commits, and afterwards wait for the outcome.
-- **Why:** in Blood 0.0.28 a task that is cancelled is still waited for, so a long step keeps its memory and its lock until it ends. The trial measures this, and compares it with a separate process, which can be ended at any time.
+- **Prevents:** a frozen window (OKR-2), two threads on one connection, and a stopped query that goes on working and keeps other programs from writing to the file (OKR-3).
+- **Rule, browsing:** a session shall have one task to browse, which alone shall hold its connection. The screens shall send messages to it and receive messages; they shall never call a driver. Each request shall carry a number, and the screens shall ignore an answer whose number is no longer expected. When a read is given up, the file service that the SQLite engine uses shall refuse every further read, so that the engine ends by itself; for a server, the connection shall be closed. IF the task has not answered after 250 ms, for example on a slow disk, THEN the session shall open a new connection and ignore the old one.
+- **Rule, queries:** each query that a person writes, and each reading of a view, shall run in a second process of the app, called the query process, with its own read-only connection. It shall send a page only when the app asks for one. Stop shall end this process at once, whatever the engine is doing. The query process shall also end by itself when its link with the app closes, even during a long step, so that a crash of the app leaves nothing behind. IF it ends without an answer, THEN the session shall report the failure and keep everything else.
+- **Rule, changes:** changes shall be applied by the app itself, in a task that is never given up, and never in a process that Stop can end. This task shall look for a Stop just before it commits, and afterwards wait for the outcome.
+- **Why:** `bsqlite` 0.0.28 cannot interrupt a statement. In the [trial](tickets/epic-open-sqlite/trial-stop.md), ending a process freed the file in 1.5 ms or less, while a query left behind in a task held it for up to 33 s. A view is treated as a query because it can hide a join.
 
 ### AD-3 — Results are limited pages of typed values
 
@@ -105,7 +110,7 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 
 - **Binds:** E01, E03, E04, E06
 - **Prevents:** a file changed by the simple act of opening it (INV-3), and a file that other programs cannot use while a person thinks.
-- **Rule:** the SQLite driver shall read with the reader of `bsqlite`, in read-only mode and in write mode. It shall never use `sql.sqlite.Open`, because that function opens a writer and sets the journal mode to WAL. To apply confirmed changes, the app shall close all its readers on this file, in every session; then the driver shall open a writer, apply, and close the writer; then the readers shall open again. IF an abandoned query of the app still holds the file, THEN the app shall say so and not start. The driver shall never use a writer of the `trusted` kind, which skips the full check of the file. The writer shall keep the journal mode of the file and use the strongest flush that the engine offers. The driver shall open each connection with a random hash key (`open_with_key`), shall seed its random numbers, and shall set its clock before each statement.
+- **Rule:** the SQLite driver shall read with the reader of `bsqlite`, in read-only mode and in write mode. It shall never use `sql.sqlite.Open`, because that function opens a writer and sets the journal mode to WAL. To apply confirmed changes, the app shall close all its readers on this file, in every session, and end the query processes that only wait for the next page; then the driver shall open a writer, apply, and close the writer; then the readers shall open again. IF a query is still working on this file, THEN the app shall say so and not start before it ends or the person stops it. To sort a table, the driver shall ask for one page at a time, starting after the last row already shown. Where the rows have no identity, it may count rows from the start instead, until the engine refuses. The driver shall never use a writer of the `trusted` kind, which skips the full check of the file. The writer shall keep the journal mode of the file and use the strongest flush that the engine offers. The driver shall open each connection with a random hash key (`open_with_key`), shall seed its random numbers, and shall set its clock before each statement.
 - **Why:** in Blood 0.0.28 a writer on a file without WAL shuts out every other user, and closing a writer can move the content of the `-wal` file into the main file. Without the last three settings, `date('now')` gives a fixed past date, `random()` fails, and a crafted file can slow the app down.
 
 ### AD-5 — The driver enforces read-only
@@ -126,7 +131,7 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 
 - **Binds:** E02, E03, E05, E08, E09, E11
 - **Prevents:** a password in a file, a message, or a log (INV-4).
-- **Rule:** a secret shall follow one path: the password field, `pkg/credentials`, and the driver that signs in. Everything else shall handle a `credentials.Reference`. Test and Connect shall both hand the text to the part of `pkg/credentials` that keeps secrets in memory, and shall use its reference; the field shall then only show that a password is entered. This secret shall be deleted when the form is cancelled or the password changes. While the field holds the text, the state of the screen shall leave it out of every copy, log, and test record. A secret in memory shall be wrapped in `std.Redacted`. The system adapter shall use `ui.desktop.CredentialHost`; where it answers that it is not supported, the app shall offer the session only and shall never write the secret elsewhere.
+- **Rule:** a secret shall follow one path: the password field, `pkg/credentials`, and the driver that signs in. Everything else shall handle a `credentials.Reference`. Test and Connect shall both hand the text to the part of `pkg/credentials` that keeps secrets in memory, and shall use its reference; the field shall then only show that a password is entered. A query process shall receive a secret only through its link with the app, never in its arguments, its environment, or a file. This secret shall be deleted when the form is cancelled or the password changes. While the field holds the text, the state of the screen shall leave it out of every copy, log, and test record. A secret in memory shall be wrapped in `std.Redacted`. The system adapter shall use `ui.desktop.CredentialHost`; where it answers that it is not supported, the app shall offer the session only and shall never write the secret elsewhere.
 - **Why:** Blood 0.0.28 stores credentials on macOS only. This decision changes rule 3 of [Architecture](../../architecture.md#rules), which lets no other package hold a secret: a driver has to send it to sign in. Rule 3 stays in force until a decision record replaces it.
 
 ### AD-8 — Encryption is chosen in one place
@@ -147,7 +152,7 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 
 - **Binds:** all
 - **Prevents:** a different message for the same failure in each engine, and technical text shown alone (INV-7).
-- **Rule:** a driver shall translate every failure into one of: unreachable, sign-in refused, access denied by the system, in use, timed out, stopped, rejected with an optional position, not a database of this kind, not supported with an optional reason, read-only, damaged, no longer there, changed meanwhile, limit reached, lost, or outcome unknown. The SQLite driver shall read the header of the file itself to name a reason that the engine does not give, such as automatic vacuum or another encoding than UTF-8. The engine's own words shall travel in a separate field, treated as untrusted text (INV-8) and free of secrets (INV-4). The app shall write the sentence that people read.
+- **Rule:** a driver shall translate every failure into one of: unreachable, sign-in refused, access denied by the system, in use, timed out, stopped, rejected with an optional position, not a database of this kind, not supported with an optional reason, read-only, damaged, no longer there, changed meanwhile, limit reached, lost, or outcome unknown. The SQLite driver shall report the engine's own limits as "limit reached". It shall read the header of the file itself to name a reason that the engine does not give, such as automatic vacuum or another encoding than UTF-8. The engine's own words shall travel in a separate field, treated as untrusted text (INV-8) and free of secrets (INV-4). The app shall write the sentence that people read.
 - **Why:** "outcome unknown" is separate because after a failed commit the app must not claim that nothing changed.
 
 ### AD-11 — Changes are data until they are confirmed
@@ -161,7 +166,7 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 
 - **Binds:** all
 - **Prevents:** OKRs that nobody can measure because the app reports nothing (INV-6), and engines called "supported" without proof.
-- **Rule:** the app itself, started with `--benchmark`, shall measure OKR-1, OKR-2, OKR-3, and CM-1 in a real window, with reference data made by a generator in the repository. It shall restart the app after each abandoned query, and count it. These specs call it the benchmark command. One shared suite in `pkg/driver` shall test every driver; a case that does not apply shall be reported as not applicable, with the ability that is missing. The app shall write no log unless a person asks for one.
+- **Rule:** the app itself, started with `--benchmark`, shall measure OKR-1, OKR-2, OKR-3, and CM-1 in a real window, with reference data made by a generator in the repository. It shall count as abandoned each query that still holds the file 250 ms after Stop, and shall add the memory of the query processes to that of the app. These specs call it the benchmark command. One shared suite in `pkg/driver` shall test every driver; a case that does not apply shall be reported as not applicable, with the ability that is missing. The app shall write no log unless a person asks for one.
 - **Why:** measures that anyone can run again are worth more than numbers that only the project sees.
 
 ### AD-13 — One pinned toolchain, no silent dependency
@@ -193,7 +198,7 @@ Read in the documentation and the interface files of Blood 0.0.28 on 2026-12-31.
 | --- | --- | --- | --- |
 | Blood | 0.0.28 | Language and tools | Early pre-alpha |
 | `ui`, `ui.desktop` | 0.0.28 | Window, controls, dialogs, credential store | On Linux: Clang 19 or newer, `wgpu-native` v29, no screen reader support. Windows: experimental. Credential store: macOS only |
-| `bsqlite` | 0.0.28 | SQLite engine written in Blood | No `WITH RECURSIVE`, `RIGHT`, `FULL`, or `NATURAL` join, `EXPLAIN`, `ATTACH`, UTF-16, or most correlated subqueries. Writes refuse files with automatic vacuum. One long step cannot be interrupted |
+| `bsqlite` | 0.0.28 | SQLite engine written in Blood | No `WITH RECURSIVE`, `RIGHT`, `FULL`, or `NATURAL` join, `EXPLAIN`, `ATTACH`, UTF-16, or most correlated subqueries. Writes refuse files with automatic vacuum. One long step cannot be interrupted. One query keeps at most 128 MiB of rows, and one join takes at most 25 million steps |
 | `redis` | 0.0.28 | Redis client | One caller at a time; no cluster |
 | `pg` | 0.0.28 | PostgreSQL client | IPv4 only; sign-in needs `crypto.Crypto`; no function to cancel a query was found |
 | `tls.awslc`, `crypto.awslc` | 0.0.28, with AWS-LC v5.19.0-1 | Candidates for E08 | TLS 1.3 only; to be reviewed |
@@ -214,7 +219,8 @@ pkg/
 ├── driver/redis/        E05: Redis
 ├── history/             E03: the query history
 ├── screen/              E01: the state of the screens
-└── session/             E01: opening, reading, stopping, closing
+├── session/             E01: opening, reading, stopping, closing
+└── session/process/     E01: the link with the query process
 ```
 
 The files that the app keeps:
@@ -268,7 +274,7 @@ erDiagram
 | Decision | Owner | Trigger |
 | --- | --- | --- |
 | The exact functions of the driver contract | E01 | Its first story |
-| The way to stop a long SQLite step | E01 | Its spike, before the first story |
+| The private format between the app and the query process | E01 | Its second story |
 | The library for encryption, and TLS 1.2 | E08 | Its spike |
 | SSH tunnels: the system's program or a library | E08 | After the choice of a library |
 | Credential stores on Windows and Linux | E11 | A version of Blood that offers them, or a decision to write them |
@@ -283,5 +289,6 @@ erDiagram
 ## Assumptions
 
 - The limits of AD-2 and AD-3 (250 ms, 200 rows, 8 MiB, 64 MiB, 1,000 characters) are starting points for the benchmark.
-- The facts in the Stack table come from reading, with one exception: on Linux, a short trial of `bsqlite` read a table and a view from a small SQLite file, was refused an `INSERT`, and left the file identical. The file was not in WAL mode, and no window has been opened yet.
+- The facts in the Stack table come from reading, except for `bsqlite` on Linux. It read a table and a view, was refused an `INSERT`, and left the file identical; a [longer trial](tickets/epic-open-sqlite/trial-stop.md) measured how its queries stop. No window has been opened yet.
+- Ending a process is as quick on macOS and Windows as on Linux, and sending pages between two processes costs little. The benchmark confirms or corrects both.
 - JSON is good enough for the files of the app; no measure says otherwise.

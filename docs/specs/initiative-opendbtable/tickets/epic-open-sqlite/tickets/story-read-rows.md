@@ -20,7 +20,7 @@ risk: high
 A person selects a table, sees its structure, and scrolls through its rows.
 
 - **What the person sees:** the columns of the table and a grid that loads more rows as they scroll. NULL, empty text, and binary values are easy to tell apart.
-- **What it builds underneath:** the page reader, the data grid that every later engine reuses, and the benchmark command that measures OKR-1 and OKR-2.
+- **What it builds underneath:** the page reader, the data grid that every later engine reuses, the query process that reads views (AD-2), and the benchmark command that measures OKR-1 and OKR-2.
 - **What it must protect:** a responsive window. Reading happens outside the thread that draws.
 
 ## Requirements
