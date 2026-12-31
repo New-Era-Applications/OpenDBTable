@@ -1,0 +1,5 @@
+namespace opendbtable
+
+test "the banner says there are no features yet" {
+    assert banner() == "OpenDBTable: project skeleton, no features yet\n"
+}

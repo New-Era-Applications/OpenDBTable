@@ -1,0 +1,8 @@
+/// The OpenDBTable desktop app (`namespace opendbtable`). It is the only package that connects
+/// the libraries in `pkg/` to the operating system.
+Package {
+    name: "opendbtable"
+    version: "0.1.0"
+    entry: "opendbtable.main"
+    caps: [.Stdio]
+}

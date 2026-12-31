@@ -1,0 +1,6 @@
+/// Queries (`namespace query`): what the user asks a database to run, and whether it may change data.
+Package {
+    name: "query"
+    version: "0.1.0"
+    caps: []
+}

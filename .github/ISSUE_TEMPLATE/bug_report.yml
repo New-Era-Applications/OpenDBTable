@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, connection strings, or vulnerability details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and architecture
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Database engine and version
+      description: If applicable.

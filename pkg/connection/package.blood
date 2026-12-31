@@ -1,0 +1,7 @@
+/// Saved connections (`namespace connection`): what the app knows about a database before opening
+/// it. Never holds a password or any other secret; see `pkg/credentials`.
+Package {
+    name: "connection"
+    version: "0.1.0"
+    caps: []
+}

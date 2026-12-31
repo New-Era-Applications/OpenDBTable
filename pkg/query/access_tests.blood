@@ -1,0 +1,6 @@
+namespace query
+
+test "only read-write access allows writes" {
+    assert Access.allows_writes(.ReadWrite)
+    assert !Access.allows_writes(.ReadOnly)
+}

@@ -1,0 +1,13 @@
+namespace driver
+
+/// The two families of databases OpenDBTable targets.
+@derive(Copy, Eq)
+pub enum Family { Sql, NoSql }
+
+/// The name shown to the user.
+pub fn Family.label(f: Family) -> str {
+    match f {
+        .Sql => "SQL"
+        .NoSql => "NoSQL"
+    }
+}

@@ -1,0 +1,6 @@
+namespace driver
+
+test "each family has a label" {
+    assert Family.label(.Sql) == "SQL"
+    assert Family.label(.NoSql) == "NoSQL"
+}

@@ -1,0 +1,14 @@
+namespace catalog
+
+/// What an entry in a database is.
+@derive(Copy, Eq)
+pub enum Kind { Table, Collection, Other }
+
+/// The name shown to the user.
+pub fn Kind.label(k: Kind) -> str {
+    match k {
+        .Table => "Table"
+        .Collection => "Collection"
+        .Other => "Other"
+    }
+}

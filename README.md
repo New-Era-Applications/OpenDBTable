@@ -12,7 +12,7 @@
 </div>
 
 > [!IMPORTANT]
-> **The project is at its starting point.** This repository does not contain any code or downloadable release yet.
+> **The project is at its starting point.** This repository contains only the project skeleton: there are no features and no downloadable release yet.
 > macOS, Windows, and Linux are the target platforms; none of them is supported yet.
 > Anything that has not been decided is marked _To be determined_.
 
@@ -49,9 +49,9 @@ Databases built on other models, such as documents or key-value pairs.
 | :--- | :--- |
 | **Target platforms** | macOS, Windows, and Linux (not available yet) |
 | **Target database types** | SQL and NoSQL |
-| **Source code** | Not published yet |
+| **Source code** | Project skeleton only |
 | **First release** | _To be determined_ |
-| **Technologies used** | _To be determined_ |
+| **Technologies used** | [Blood](https://blood-lang.org), an early pre-alpha language |
 | **License** | [MIT](LICENSE) |
 
 ## Target databases
@@ -198,7 +198,8 @@ Google Sheets · Jennifer · LDAP · Oracle NetSuite · Salesforce · Sales
 ### Stage 1: Scoping
 
 - [ ] Choose the first SQL and NoSQL engines to support
-- [ ] Choose technologies and an architecture suited to macOS, Windows, and Linux
+- [x] Choose the language: [Blood](docs/decisions/0001-use-blood.md)
+- [ ] Validate an [architecture](docs/architecture.md) suited to macOS, Windows, and Linux
 - [ ] Define the minimum requirements for each platform, including the Linux distributions to target
 - [x] Choose the license: [MIT](LICENSE)
 
@@ -299,11 +300,11 @@ cd OpenDBTable
 
 | Topic | Information |
 | :--- | :--- |
-| **Language and frameworks** | _To be determined_ |
-| **Required tools** | _To be determined_ |
-| **Building and running** | _To be determined_ |
-| **Tests** | _To be determined_ |
-| **Code architecture** | _To be determined_ |
+| **Language and frameworks** | [Blood](https://blood-lang.org) 0.0.28 ([why, and what it costs](docs/decisions/0001-use-blood.md)) |
+| **Required tools** | The Blood compiler, on [a platform it supports](https://github.com/anomalyco/blood/blob/v0.0.28/README.md#get-started) |
+| **Building and running** | `blood check`, then `blood run opendbtable.main` |
+| **Tests** | `blood test` |
+| **Code architecture** | [First proposal](docs/architecture.md), to be validated |
 
 ## Security
 
@@ -314,12 +315,16 @@ An app of this kind handles credentials and potentially sensitive data. The foll
 - Any collection of usage data: _to be determined_
 - Private channel for reporting vulnerabilities: _to be determined_
 
+See the [security policy](SECURITY.md).
+
 > [!WARNING]
+> Blood's cryptography and TLS are unaudited, and its authors say not to use them in production. Do not use development builds with real credentials.
+>
 > Never post credentials, connection strings, or vulnerability details in a public issue.
 
 ## Contributing
 
-Detailed contribution guidelines are _to be determined_. In the meantime, ideas and feedback are welcome in the [issues](https://github.com/New-Era-Applications/OpenDBTable/issues):
+Read the [contribution guide](CONTRIBUTING.md) to get started. Ideas and feedback are welcome in the [issues](https://github.com/New-Era-Applications/OpenDBTable/issues):
 
 1. Check that a similar issue does not already exist.
 2. Describe the need or the problem, not just the solution you have in mind.

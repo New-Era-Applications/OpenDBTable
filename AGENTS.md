@@ -1,0 +1,5 @@
+This is a Blood workspace (`workspace.blood` lists member packages).
+Run `blood guide` for syntax/laws, `blood guide std` for typed stdlib signatures, and `blood guide list` for all topics.
+Run `blood check` and `blood test` after edits (both auto-sync disk).
+Ask before installing Blood or adding a dependency.
+Read `docs/architecture.md` before adding a package or a capability.

@@ -1,0 +1,11 @@
+namespace connection
+
+/// A saved connection. Secrets do not belong here.
+pub struct Profile {
+    pub name: str
+}
+
+/// Whether the profile has a name a person can read.
+pub fn Profile.has_name(p: Profile) -> bool {
+    p.name.trim_view() != ""
+}

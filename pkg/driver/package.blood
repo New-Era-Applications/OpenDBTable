@@ -1,0 +1,7 @@
+/// The contract between the app and a database engine (`namespace driver`). Engines will be added
+/// as their own packages, so none of them can leak into the rest of the app.
+Package {
+    name: "driver"
+    version: "0.1.0"
+    caps: []
+}

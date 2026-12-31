@@ -1,0 +1,10 @@
+namespace opendbtable
+
+/// The message printed until the app has a window.
+pub fn banner() -> str {
+    "OpenDBTable: project skeleton, no features yet\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(banner())?
+}

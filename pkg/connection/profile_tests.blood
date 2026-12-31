@@ -1,0 +1,11 @@
+namespace connection
+
+test "a profile keeps the name it was given" {
+    let profile = Profile { name: "Local" }
+    assert profile.has_name()
+}
+
+test "a blank name does not count as a name" {
+    let profile = Profile { name: "   " }
+    assert !profile.has_name()
+}

@@ -1,0 +1,13 @@
+namespace query
+
+/// Whether a query may change data.
+@derive(Copy, Eq)
+pub enum Access { ReadOnly, ReadWrite }
+
+/// Whether this access level lets a query change data.
+pub fn Access.allows_writes(a: Access) -> bool {
+    match a {
+        .ReadOnly => false
+        .ReadWrite => true
+    }
+}

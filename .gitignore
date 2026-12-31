@@ -1,0 +1,17 @@
+# Blood
+.blood/
+/opendbtable
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
+
+# Local settings and secrets
+.env
+.env.*
+
+# macOS
+.DS_Store

@@ -1,0 +1,7 @@
+namespace catalog
+
+test "each kind has a label" {
+    assert Kind.label(.Table) == "Table"
+    assert Kind.label(.Collection) == "Collection"
+    assert Kind.label(.Other) == "Other"
+}

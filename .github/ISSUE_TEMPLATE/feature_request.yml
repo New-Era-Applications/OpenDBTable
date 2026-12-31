@@ -1,0 +1,19 @@
+name: Idea
+description: Suggest something or discuss a priority
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: Describe the need or the problem, not just the solution you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What could it look like?
+  - type: input
+    id: engine
+    attributes:
+      label: Database engine
+      description: If applicable.
