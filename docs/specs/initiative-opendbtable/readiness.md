@@ -2,18 +2,18 @@
 title: "OpenDBTable readiness report"
 status: draft
 created: "2026-12-31"
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # OpenDBTable readiness report
 
-**Verdict: the specs are ready for the repository owner to review, and not yet for building.** They hold together, but every answer in them was given in the owner's place, and the first entry of E01 needs a download that has not been approved (OQ-6).
+**Verdict: the specs are ready for the repository owner to review, and not yet for building.** They hold together, but most answers in them were given in the owner's place. The packages that E01 needs are approved and downloaded; its first entry, the trial about stopping a query, can start.
 
 ## What was checked
 
 | Check | Result |
 | --- | --- |
-| Every identifier used is defined once | Pass: 5 OKR, 8 INV, 15 CAP, 13 AD, 7 OQ, and 113 requirements |
+| Every identifier used is defined once | Pass: 5 OKR, 8 INV, 15 CAP, 13 AD, 7 OQ, and 119 requirements |
 | Every requirement belongs to exactly one story | Pass, for E01 to E07 |
 | Every capability has an epic, every rule a story, every measure a requirement | Pass |
 | No cycle between epics or stories | Pass |
@@ -24,13 +24,13 @@ These checks ran with a script made for the occasion, which was first tried on s
 
 ## Grades
 
-A separate reviewer, who had not written the specs, read them against the criteria of the method and found 15 problems. After the corrections, the reviewer read the result again and found 6 contradictions that the corrections had brought. These were corrected too; the automatic checks were run again after that, but the reviewer has not read the specs a third time.
+A separate reviewer, who had not written the specs, read them against the criteria of the method and found 15 problems. After the corrections, the reviewer read the result again and found 6 contradictions that the corrections had brought. These were corrected too; the automatic checks were run again after that, but the reviewer has not read the specs a third time. The changes of 2027-01-01, which follow the style of the first mockups, have passed the automatic checks only.
 
 | Document | Strong | Adequate | Thin |
 | --- | --- | --- | --- |
 | Brief and PRD | Decisions, honest scope | Use by the next steps | Proof: no person has been interviewed, and no measure has a baseline |
-| Architecture | Few rules, clear limits | Enforceable rules | Reality: the facts about Blood were read, not run |
-| UX | Colors, words, states | Journeys | No drawing has been shown to anyone |
+| Architecture | Few rules, clear limits | Enforceable rules | Reality: apart from one short trial of `bsqlite`, the facts about Blood were read, not run |
+| UX | Colors, words, states | Journeys | The first mockups exist, but no user has tried them, and several screens are missing |
 
 ## What the review changed most
 
@@ -42,11 +42,11 @@ A separate reviewer, who had not written the specs, read them against the criter
 
 ## Before the first story
 
-1. The repository owner reads the 11 [assumptions](prd.md#assumptions) and changes the wrong ones.
-2. They answer OQ-6: may the project download Blood's own `bsqlite`, `ui`, and `ui.desktop` packages?
+1. The repository owner reads the 12 [assumptions](prd.md#assumptions) and changes the wrong ones.
+2. They answer OQ-6 if the first window is built on Linux: it needs `wgpu-native` and several development packages.
 3. The trial about stopping a long SQLite statement confirms or changes AD-2.
 
-OQ-1 to OQ-5 can wait until the epic named beside each of them in the [PRD](prd.md#deferred-decisions-and-risks).
+The other questions can wait until the epic named beside each of them in the [PRD](prd.md#deferred-decisions-and-risks).
 
 ## What these specs cannot tell
 

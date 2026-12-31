@@ -65,6 +65,7 @@ Verify: Open the sample file: its tables and views appear by name. Then open a t
 
 ## Notes
 
-- Waits on OQ-6 because: `ui` and `ui.desktop` are not in the installed toolchain and must be downloaded.
+- Decision 2027-01-01: the repository owner approved the download of `bsqlite`, `ui`, and `ui.desktop`. A window on Linux still needs what OQ-6 lists.
+- Open question: whether the window loads the fonts of [DESIGN.md](../../../ux/DESIGN.md#typography) from a file on each system; the builder answers it here.
 - Waits on entry 3 because: the trial confirms or changes AD-2, on which the session is built.
 - Open question: whether a layer can hold an engine's connection for the life of a session; the builder answers it first.

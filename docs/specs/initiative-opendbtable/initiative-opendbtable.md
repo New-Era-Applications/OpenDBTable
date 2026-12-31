@@ -85,4 +85,5 @@ A person who meets a database they do not know understands it within minutes, in
 
 - Decision 2026-12-31: the repository owner asked that every question of the method be answered in their place. The answers are listed in the [PRD](prd.md#assumptions).
 - Open question: OQ-1 to OQ-7 in the [PRD](prd.md#deferred-decisions-and-risks).
+- Decision 2027-01-01: the repository owner asked that the interface follow the style of the first mockups. [ux/README.md](ux/README.md#what-comes-from-the-mockups) says what was taken.
 - Assumption: every document stays a draft until the repository owner accepts it.

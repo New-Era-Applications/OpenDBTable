@@ -19,10 +19,10 @@ refine = true
 [[entry]]
 id = 2
 type = "story"
-title = "A person inspects and copies a value"
-description = "A person reads a long text, a JSON value, or the size of a binary value in full, and copies cells to another app."
-verify = "Open a 5 MB text cell, then a 20 MB one: the first is complete, the second is marked as partial. Copy four cells into a spreadsheet: they land in four cells."
-covers = ["E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-12"]
+title = "A person inspects a row and copies a value"
+description = "A person reads a row field by field, reads a long text, a JSON value, or the size of a binary value in full, and copies cells to another app."
+verify = "Select a row: the inspector shows each of its columns. Open a 5 MB text cell, then a 20 MB one: the first is complete, the second is marked as partial. Copy four cells into a spreadsheet: they land in four cells."
+covers = ["E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-12", "E04-REQ-13"]
 okrs = []
 invariants = ["INV-1", "INV-3", "INV-7", "INV-8"]
 context = ["docs/specs/initiative-opendbtable/architecture.md", "docs/specs/initiative-opendbtable/ux/DESIGN.md", "docs/specs/initiative-opendbtable/ux/EXPERIENCE.md"]

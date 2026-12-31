@@ -44,18 +44,19 @@ A person who does not know SQL finds a given row in a large table.
 - **E04-REQ-05 — Show active filters:** WHILE a filter or a sort is active, OpenDBTable shall show it above the grid with a control that removes it.
 - **E04-REQ-06 — Say when nothing matches:** WHEN no row matches, OpenDBTable shall say so and keep the filters in place.
 - **E04-REQ-07 — Handle a rejected filter:** IF the engine rejects a filter, THEN OpenDBTable shall keep the previous rows and show the reason.
-- **E04-REQ-08 — Inspect a value:** WHEN a person opens a cell, OpenDBTable shall show its full value, its type, and its size in a side panel.
+- **E04-REQ-08 — Inspect a value:** WHEN a person opens a cell, OpenDBTable shall show its full value, its type, and its size in the inspector.
 - **E04-REQ-09 — Limit very large values:** IF a value is larger than 16 MiB, THEN OpenDBTable shall show its first 1 MiB and its full size.
 - **E04-REQ-10 — Copy data:** WHEN a person copies selected cells, OpenDBTable shall place their full values on the clipboard as tab-separated text.
 - **E04-REQ-11 (OKR-2) — Measure freezes while filtering:** WHILE the benchmark filters and sorts the reference table, the benchmark command shall record the longest gap between two frames.
 - **E04-REQ-12 — Never copy half a value:** IF a full value cannot be read again, changed since it was shown, or is larger than 16 MiB, THEN OpenDBTable shall not copy it and say which cell is concerned.
+- **E04-REQ-13 — Inspect a row:** WHEN a person selects a row, OpenDBTable shall show the name, the type, and the value of each of its columns in the inspector.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | A person finds rows with filters and sorting | E04-REQ-01, E04-REQ-02, E04-REQ-03, E04-REQ-04, E04-REQ-05, E04-REQ-06, E04-REQ-07, E04-REQ-11 | INV-1, INV-3, INV-7, INV-8 | OKR-2 |
-| **S2** | A person inspects and copies a value | E04-REQ-08, E04-REQ-09, E04-REQ-10, E04-REQ-12 | INV-1, INV-3, INV-7, INV-8 | — |
+| **S2** | A person inspects a row and copies a value | E04-REQ-08, E04-REQ-09, E04-REQ-10, E04-REQ-12, E04-REQ-13 | INV-1, INV-3, INV-7, INV-8 | — |
 
 ## Done when
 
@@ -67,7 +68,7 @@ A person who does not know SQL finds a given row in a large table.
 
 - Non-goal: grouped conditions with OR; a person can write SQL in E03.
 - Non-goal: following foreign keys; later, when E09 brings larger schemas.
-- Non-goal: editing a value in the side panel; owner: E06.
+- Non-goal: editing a value in the inspector; owner: E06.
 
 ## References
 

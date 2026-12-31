@@ -61,12 +61,13 @@ A person answers their own question with SQL, and a slow or wrong query never co
 - **E03-REQ-17 — Use the real time:** WHEN a query asks for the current time or a random value, OpenDBTable shall give it the time of the computer and an unpredictable value.
 - **E03-REQ-18 — Own the limits of the engine:** IF the engine does not support a feature that SQLite has, THEN OpenDBTable shall say that the app does not support it yet, and not that the query is wrong.
 - **E03-REQ-19 — Limit a very large result:** WHEN the loaded rows of a query result reach 64 MiB, OpenDBTable shall stop loading, say that the limit is reached, and suggest a narrower query.
+- **E03-REQ-20 — Work in tabs:** WHEN a person opens another table, view, or query, OpenDBTable shall show it in its own tab and keep the query text, the filters, and the position of the other tabs.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | A person runs a query and reads the result | E03-REQ-01, E03-REQ-02, E03-REQ-03, E03-REQ-04, E03-REQ-05, E03-REQ-06, E03-REQ-07, E03-REQ-16, E03-REQ-17, E03-REQ-18, E03-REQ-19 | INV-1, INV-2, INV-3, INV-4, INV-6, INV-7, INV-8 | OKR-2 |
+| **S1** | A person runs a query and reads the result | E03-REQ-01, E03-REQ-02, E03-REQ-03, E03-REQ-04, E03-REQ-05, E03-REQ-06, E03-REQ-07, E03-REQ-16, E03-REQ-17, E03-REQ-18, E03-REQ-19, E03-REQ-20 | INV-1, INV-2, INV-3, INV-4, INV-6, INV-7, INV-8 | OKR-2 |
 | **S2** | A person stops a slow query | E03-REQ-08, E03-REQ-09, E03-REQ-15 | INV-1, INV-2, INV-3, INV-4, INV-6, INV-7, INV-8 | OKR-3 |
 | **S3** | A person finds a previous query | E03-REQ-10, E03-REQ-11, E03-REQ-12, E03-REQ-13, E03-REQ-14 | INV-1, INV-2, INV-3, INV-4, INV-6, INV-7, INV-8 | — |
 

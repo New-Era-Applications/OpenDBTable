@@ -59,12 +59,13 @@ A person browses a Redis database with the same habits as a SQLite file, and the
 - **E05-REQ-16 — Forget a password:** WHEN a person deletes a connection or chooses to forget its password, OpenDBTable shall delete the stored password.
 - **E05-REQ-17 (OKR-5) — Prove the driver:** WHEN the tests of the Redis driver run, the shared driver suite shall report the result of each applicable case.
 - **E05-REQ-18 (OKR-2) — Measure freezes while listing keys:** WHILE the benchmark lists a database of 1,000,000 keys, the benchmark command shall record the longest gap between two frames.
+- **E05-REQ-19 — Suggest the usual port:** IF a server cannot be reached and the port is not the usual one of its engine, THEN OpenDBTable shall name the usual port and offer to use it.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | A person connects to a local Redis server and lists its keys | E05-REQ-01, E05-REQ-02, E05-REQ-03, E05-REQ-04, E05-REQ-05, E05-REQ-06, E05-REQ-07, E05-REQ-08, E05-REQ-09, E05-REQ-17, E05-REQ-18 | INV-1, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8 | OKR-2, OKR-5 |
+| **S1** | A person connects to a local Redis server and lists its keys | E05-REQ-01, E05-REQ-02, E05-REQ-03, E05-REQ-04, E05-REQ-05, E05-REQ-06, E05-REQ-07, E05-REQ-08, E05-REQ-09, E05-REQ-17, E05-REQ-18, E05-REQ-19 | INV-1, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8 | OKR-2, OKR-5 |
 | **S2** | A person reads the value of a key | E05-REQ-10, E05-REQ-11, E05-REQ-12 | INV-1, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8 | — |
 | **S3** | A person chooses where their password is kept | E05-REQ-13, E05-REQ-14, E05-REQ-15, E05-REQ-16 | INV-1, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8 | — |
 

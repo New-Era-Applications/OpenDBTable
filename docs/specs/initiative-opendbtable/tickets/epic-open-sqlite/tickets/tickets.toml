@@ -4,7 +4,7 @@
 id = 3
 type = "spike"
 title = "Find out how a long SQLite statement can be stopped"
-description = "A short trial shows what happens when Stop arrives during a large sort, a join without an index, and a count, and picks the way to meet OKR-3. The repository owner first approves the download of Blood's own `bsqlite` package."
+description = "A short trial shows what happens when Stop arrives during a large sort, a join without an index, and a count, and picks the way to meet OKR-3."
 verify = "A short report gives, for the three queries: the time to stop, the memory and the lock still held afterwards, and what happens when the app quits or reopens the file meanwhile. AD-2 is confirmed or changed."
 covers = []
 okrs = ["OKR-3"]
@@ -20,7 +20,7 @@ refine = true
 id = 1
 type = "story"
 title = "A person opens a SQLite file and sees its tables"
-description = "A person picks a SQLite file and sees its tables and views, or a clear reason why it cannot be opened. The repository owner first approves the download of Blood's own `ui` and `ui.desktop` packages."
+description = "A person picks a SQLite file and sees its tables and views, or a clear reason why it cannot be opened."
 verify = "Open the sample file: its tables and views appear by name. Then open a text file, an empty database, and a locked file: each gives its own message. The checksum of the sample file is the same before and after."
 covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-12", "E01-REQ-16"]
 okrs = ["OKR-5"]

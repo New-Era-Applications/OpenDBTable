@@ -50,13 +50,16 @@ A person returns to a database in one action, and no failure ever costs them the
 - **E02-REQ-10 — Protect a file it cannot read:** IF the connections file is damaged or comes from a newer version, THEN OpenDBTable shall leave the file unchanged, say why, and turn saving off for that run.
 - **E02-REQ-11 — Respect another window:** IF another running copy of the app changed the connections file, THEN OpenDBTable shall read it again before it writes.
 - **E02-REQ-12 — Handle a missing database:** IF the database of a saved connection is missing, THEN OpenDBTable shall say so and offer to choose another location.
+- **E02-REQ-13 — Name the environment:** WHEN a person gives a connection the environment Local, Development, Preproduction, or Production, OpenDBTable shall show that word in the list and in the title line of its sessions.
+- **E02-REQ-14 — Keep favorites:** WHEN a person marks a connection as a favorite, OpenDBTable shall also list it in the sidebar while no database is open.
+- **E02-REQ-15 — Find a connection:** WHEN a person types in the search field of the list, OpenDBTable shall show only the connections whose name, engine, or location contains that text.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | A person saves a connection and finds it after a restart | E02-REQ-01, E02-REQ-02, E02-REQ-03, E02-REQ-09, E02-REQ-10, E02-REQ-11, E02-REQ-12 | INV-1, INV-4, INV-6, INV-7, INV-8 | — |
-| **S2** | A person tidies the list of connections | E02-REQ-04, E02-REQ-05, E02-REQ-06, E02-REQ-07, E02-REQ-08 | INV-1, INV-4, INV-6, INV-7, INV-8 | — |
+| **S2** | A person tidies the list of connections | E02-REQ-04, E02-REQ-05, E02-REQ-06, E02-REQ-07, E02-REQ-08, E02-REQ-13, E02-REQ-14, E02-REQ-15 | INV-1, INV-4, INV-6, INV-7, INV-8 | — |
 
 ## Done when
 
@@ -67,7 +70,7 @@ A person returns to a database in one action, and no failure ever costs them the
 
 ## Boundaries
 
-- Non-goal: folders, tags, and colors for connections; later, when a list of more than 20 connections is reported as hard to use.
+- Non-goal: folders, free tags, and custom colors for connections; later, when a list of more than 20 connections is reported as hard to use.
 - Non-goal: sharing or synchronizing connections between computers.
 - Touch point: `credentials` — a connection holds only a reference; owner: E05.
 

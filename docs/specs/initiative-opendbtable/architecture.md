@@ -3,7 +3,7 @@ title: "OpenDBTable architecture spine"
 template: arch-spine
 status: draft
 created: "2026-12-31"
-updated: "2026-12-31"
+updated: "2027-01-01"
 sources: [docs/specs/initiative-opendbtable/prd.md, docs/architecture.md, docs/decisions/0001-use-blood.md, docs/decisions/0002-clean-architecture.md]
 ---
 
@@ -187,7 +187,7 @@ Every decision below is a proposal until the repository owner accepts it. AD-2 a
 
 ## Stack
 
-Read in the documentation and the interface files of Blood 0.0.28 on 2026-12-31. No package below, except the toolchain, is installed or used by the project yet.
+Read in the documentation and the interface files of Blood 0.0.28 on 2026-12-31. On 2027-01-01, `bsqlite`, `ui`, and `ui.desktop` were downloaded from Blood's official repository, at the commit of its release. The project does not use them yet.
 
 | Name | Version | Role | Limits that matter |
 | --- | --- | --- | --- |
@@ -283,5 +283,5 @@ erDiagram
 ## Assumptions
 
 - The limits of AD-2 and AD-3 (250 ms, 200 rows, 8 MiB, 64 MiB, 1,000 characters) are starting points for the benchmark.
-- The facts in the Stack table come from reading, not from running the packages: they are not downloaded (OQ-6).
+- The facts in the Stack table come from reading, with one exception: on Linux, a short trial of `bsqlite` read a table and a view from a small SQLite file, was refused an `INSERT`, and left the file identical. The file was not in WAL mode, and no window has been opened yet.
 - JSON is good enough for the files of the app; no measure says otherwise.

@@ -3,7 +3,7 @@ title: "OpenDBTable PRD"
 template: prd
 status: draft
 created: "2026-12-31"
-updated: "2026-12-31"
+updated: "2027-01-01"
 sources: [docs/specs/initiative-opendbtable/brief.md, README.md, docs/architecture.md]
 ---
 
@@ -211,7 +211,7 @@ A person finds the rows they need without writing SQL, then looks at one value i
 
 **Needs:** E01. **Covers:** CAP-3, CAP-7. **Ticket:** [epic-explore-data](tickets/epic-explore-data/epic-explore-data.md).
 
-**Saved for this epic:** how `contains` treats upper and lower case; the display of dates kept as numbers; the shape of a JSON value in the side panel.
+**Saved for this epic:** how `contains` treats upper and lower case; the display of dates kept as numbers; the shape of a JSON value in the inspector.
 
 ### E05: Connect to a Redis server
 
@@ -288,7 +288,7 @@ Contributors add engines from the README's list of goals, one package at a time,
 | OQ-3 | Is a public release acceptable while Blood is pre-alpha, and under what label? | Repository owner | E07 starts |
 | OQ-4 | What is the private channel to report a vulnerability? | Repository owner | First release |
 | OQ-5 | Who pays for and holds the signing accounts that the chosen platforms require? | Repository owner | E07 starts |
-| OQ-6 | Can the project download Blood's own packages (`ui`, `ui.desktop`, `bsqlite`, then `redis`)? They are not included in the installed toolchain. | Repository owner | E01 starts |
+| OQ-6 | Can the project also download Blood's `redis` package and, to open a window on Linux, `wgpu-native` v29 and the development packages of the window library? `bsqlite`, `ui`, and `ui.desktop` were approved on 2027-01-01. | Repository owner | E05 starts; first window built on Linux |
 | OQ-7 | Which computer is the reference for the measures? | Maintainers | End of E01 |
 
 **Risks**
@@ -320,3 +320,4 @@ Answers given in the place of the repository owner during this run. Each one can
 | 9 | The query history is on by default and stays local | E03 changes |
 | 10 | The interface is in English first | Every text of the app moves to a translation file earlier |
 | 11 | Development can start on one system without deciding the order of the releases | OQ-1 becomes urgent |
+| 12 | Where the first mockups and these specs disagree, the specs keep four rules: amber only for writing, no total that nobody has counted, only supported engines, and changes applied together | The [interface](ux/README.md#what-comes-from-the-mockups), E04, E05, and E06 change |
