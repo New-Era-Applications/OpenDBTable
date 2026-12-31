@@ -1,0 +1,21 @@
+namespace connection
+
+/// The name a person gives a connection. It always holds at least one visible character.
+@derive(Eq)
+pub struct Name {
+    priv text: str
+}
+
+/// The text offered as a name is empty, or only spaces.
+@derive(Copy, Eq, Show)
+pub struct BlankName {}
+
+/// Keeps `text` exactly as it was typed.
+pub fn Name.from_str(text: str) -> Name fails { BlankName } {
+    if text.trim_view() == "" { fail BlankName {} }
+    Name { text: text.clone() }
+}
+
+pub fn Name.as_str(n: Name) -> view str {
+    n.text
+}

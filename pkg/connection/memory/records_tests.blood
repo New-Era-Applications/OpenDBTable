@@ -1,0 +1,45 @@
+namespace connection.memory
+
+test "added connections are kept under different ids" {
+    let records = Records.new()
+    let local = records.add(connection.Name.from_str("Local")?)
+    let staging = records.add(connection.Name.from_str("Staging")?)
+    assert local.id != staging.id
+    assert records.get(local.id)? == local
+    assert records.get(staging.id)? == staging
+    assert records.list().len() == 2
+}
+
+test "saving replaces only the connection with the same id" {
+    let records = Records.new()
+    let local = records.add(connection.Name.from_str("Local")?)
+    let staging = records.add(connection.Name.from_str("Staging")?)
+    let laptop = connection.Profile { id: local.id.clone(), name: connection.Name.from_str("Laptop")? }
+    records.save(laptop)?
+    assert records.get(local.id)? == laptop
+    assert records.get(staging.id)? == staging
+    assert records.list().len() == 2
+}
+
+test "removing forgets only that connection, and its id is not given again" {
+    let records = Records.new()
+    let staging = records.add(connection.Name.from_str("Staging")?)
+    let local = records.add(connection.Name.from_str("Local")?)
+    records.remove(local.id)?
+    assert records.list() == [staging.clone()]
+    let next = records.add(connection.Name.from_str("Laptop")?)
+    assert next.id != local.id
+}
+
+test "a missing connection is reported with its id" {
+    let records = Records.new()
+    let missing = connection.Profile {
+        id: connection.Id { value: "missing" }
+        name: connection.Name.from_str("Local")?
+    }
+    let error = connection.manage.Error.NotFound { id: missing.id.clone() }
+    assert (try records.get(missing.id)) == .Err(error.clone())
+    assert (try records.save(missing)) == .Err(error.clone())
+    assert (try records.remove(missing.id)) == .Err(error.clone())
+    assert records.list().is_empty()
+}

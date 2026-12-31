@@ -1,0 +1,25 @@
+namespace connection.manage
+
+/// Saves a new connection called `name`.
+pub fn add(name: str) -> connection.Profile needs { Store } fails { connection.BlankName, Error } {
+    Store.add(connection.Name.from_str(name)?)?
+}
+
+/// Every saved connection, in no promised order.
+pub fn list() -> Vec<connection.Profile> needs { Store } fails { Error } {
+    Store.list()?
+}
+
+/// Gives a saved connection another name. A refused name leaves the connection as it was.
+pub fn rename(id: connection.Id, name: str) -> connection.Profile needs { Store } fails { connection.BlankName, Error } {
+    let new_name = connection.Name.from_str(name)?
+    let profile = Store.get(id)?
+    profile.name = move new_name
+    Store.save(profile)?
+    profile
+}
+
+/// Forgets a saved connection.
+pub fn remove(id: connection.Id) needs { Store } fails { Error } {
+    Store.remove(id)?
+}

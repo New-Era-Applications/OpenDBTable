@@ -1,0 +1,8 @@
+/// What a person can do with saved connections (`namespace connection.manage`), and the `Store` it
+/// needs to do it. Knows nothing about windows, files, or database engines.
+Package {
+    name: "connection.manage"
+    version: "0.1.0"
+    caps: []
+    deps: [Dep { name: "connection", caps: [] }]
+}

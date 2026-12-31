@@ -1,11 +1,15 @@
 namespace connection
 
-/// A saved connection. Secrets do not belong here.
-pub struct Profile {
-    pub name: str
+/// Tells saved connections apart. Whoever stores them chooses the value; nothing else reads meaning
+/// into it.
+@derive(Eq, Show)
+pub struct Id {
+    pub value: str
 }
 
-/// Whether the profile has a name a person can read.
-pub fn Profile.has_name(p: Profile) -> bool {
-    p.name.trim_view() != ""
+/// A saved connection. Secrets do not belong here.
+@derive(Eq)
+pub struct Profile {
+    pub id: Id
+    pub name: Name
 }

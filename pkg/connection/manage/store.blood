@@ -1,0 +1,24 @@
+namespace connection.manage
+
+/// Why a saved connection could not be read or changed.
+@derive(Eq, Show)
+pub enum Error {
+    /// No saved connection has this id.
+    NotFound { id: connection.Id }
+    /// The store could not be read or written.
+    StoreUnavailable
+}
+
+/// Where saved connections are kept. Each kind of storage is a `layer` in its own package.
+pub service Store {
+    /// Saves a new connection under an id no other connection has had in this store.
+    fn add(name: connection.Name) -> connection.Profile fails { Error }
+    /// The connection saved under `id`, or `NotFound`.
+    fn get(id: connection.Id) -> connection.Profile fails { Error }
+    /// Every saved connection, in no promised order.
+    fn list() -> Vec<connection.Profile> fails { Error }
+    /// Replaces the connection that has the same id, or fails with `NotFound`.
+    fn save(profile: connection.Profile) fails { Error }
+    /// Forgets the connection saved under `id`, or fails with `NotFound`.
+    fn remove(id: connection.Id) fails { Error }
+}

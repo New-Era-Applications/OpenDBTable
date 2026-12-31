@@ -22,6 +22,12 @@ blood test
 blood run opendbtable.main
 ```
 
+`blood test` and `blood run` need Clang 16 or newer. Without it, run the tests that do not need it:
+
+```sh
+blood test --engine vm --skip-tag native
+```
+
 ## Make a change
 
 - Read the [architecture](docs/architecture.md) to find where the change belongs.

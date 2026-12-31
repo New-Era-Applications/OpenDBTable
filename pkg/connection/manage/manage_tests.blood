@@ -1,0 +1,111 @@
+namespace connection.manage
+
+/// A store that cannot be reached.
+priv layer Unreachable: Store {
+    fn add(_name: connection.Name) -> connection.Profile fails { Error } { fail .StoreUnavailable }
+    fn get(_id: connection.Id) -> connection.Profile fails { Error } { fail .StoreUnavailable }
+    fn list() -> Vec<connection.Profile> fails { Error } { fail .StoreUnavailable }
+    fn save(_profile: connection.Profile) fails { Error } { fail .StoreUnavailable }
+    fn remove(_id: connection.Id) fails { Error } { fail .StoreUnavailable }
+}
+
+/// A store that holds the connection "1", called "Local", and only accepts "Laptop" as its new name.
+priv layer OneSaved: Store {
+    fn add(name: connection.Name) -> connection.Profile fails { Error } {
+        connection.Profile { id: connection.Id { value: "2" }, name: name.clone() }
+    }
+    fn get(id: connection.Id) -> connection.Profile fails { Error } {
+        if id.value != "1" { fail .NotFound { id: id.clone() } }
+        named("Local")?
+    }
+    fn list() -> Vec<connection.Profile> fails { Error } { [named("Local")?] }
+    fn save(profile: connection.Profile) fails { Error } {
+        if profile != named("Laptop")? { fail .StoreUnavailable }
+    }
+    fn remove(id: connection.Id) fails { Error } {
+        if id.value != "1" { fail .NotFound { id: id.clone() } }
+    }
+}
+
+priv fn named(name: str) -> connection.Profile fails { Error } {
+    connection.Profile {
+        id: connection.Id { value: "1" }
+        name: connection.Name.from_str(name) catch { connection.BlankName {} => fail .StoreUnavailable }
+    }
+}
+
+/// How adding or renaming ended.
+@derive(Eq)
+priv enum Outcome { Done, Blank, Failed { error: Error } }
+
+priv fn try_add(name: str) -> Outcome needs { Store } {
+    try { let _ = add(name)?; .Done } catch {
+        connection.BlankName {} => .Blank
+        Error.NotFound { id } => .Failed(.NotFound { id })
+        Error.StoreUnavailable => .Failed(.StoreUnavailable)
+    }
+}
+
+priv fn try_rename(saved_id: str, name: str) -> Outcome needs { Store } {
+    try { let _ = rename(connection.Id { value: saved_id.clone() }, name)?; .Done } catch {
+        connection.BlankName {} => .Blank
+        Error.NotFound { id } => .Failed(.NotFound { id })
+        Error.StoreUnavailable => .Failed(.StoreUnavailable)
+    }
+}
+
+test "adding returns the connection the store saved" {
+    provide { OneSaved } {
+        let added = add("Staging")?
+        assert added.id.value == "2"
+        assert added.name.as_str() == "Staging"
+    }
+}
+
+test "renaming saves the new name under the same id" {
+    provide { OneSaved } {
+        assert rename(connection.Id { value: "1" }, "Laptop")? == named("Laptop")?
+    }
+}
+
+test "renaming fails when the store refuses the change" {
+    provide { OneSaved } {
+        assert try_rename("1", "Other") == .Failed(.StoreUnavailable)
+    }
+}
+
+test "listing returns what the store holds" {
+    provide { OneSaved } {
+        assert list()? == [named("Local")?]
+    }
+}
+
+test "removing a saved connection succeeds" {
+    provide { OneSaved } {
+        remove(connection.Id { value: "1" })?
+    }
+}
+
+test "a blank name is refused before the store is asked" {
+    provide { Unreachable } {
+        assert try_add("  ") == .Blank
+        assert try_rename("1", "") == .Blank
+    }
+}
+
+test "renaming or removing a missing connection says which one" {
+    provide { OneSaved } {
+        let missing = connection.Id { value: "missing" }
+        assert try_rename("missing", "Laptop") == .Failed(.NotFound { id: missing.clone() })
+        assert (try remove(missing)) == .Err(.NotFound { id: missing.clone() })
+    }
+}
+
+test "an unreachable store is reported, not taken for an empty one" {
+    provide { Unreachable } {
+        assert (try list()) == .Err(.StoreUnavailable)
+        assert try_add("Local") == .Failed(.StoreUnavailable)
+        assert try_rename("1", "Laptop") == .Failed(.StoreUnavailable)
+        assert (try remove(connection.Id { value: "1" })) == .Err(.StoreUnavailable)
+    }
+}

@@ -1,0 +1,13 @@
+namespace connection
+
+test "a name is kept as it was typed" {
+    let name = Name.from_str(" Local ")?
+    assert name.as_str() == " Local "
+}
+
+test "a blank name is refused" {
+    for text in ["", "   ", "\t\n"] {
+        let refused = try { let _ = Name.from_str(text)?; false } catch { BlankName {} => true }
+        assert refused
+    }
+}

@@ -1,0 +1,11 @@
+/// Keeps saved connections in memory (`namespace connection.memory`). They are lost when the app
+/// closes, so this is for tests and development.
+Package {
+    name: "connection.memory"
+    version: "0.1.0"
+    caps: []
+    deps: [
+        Dep { name: "connection", caps: [] }
+        Dep { name: "connection.manage", caps: [] }
+    ]
+}

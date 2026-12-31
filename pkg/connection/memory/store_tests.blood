@@ -1,0 +1,29 @@
+namespace connection.memory
+
+// The VM test engine cannot run a store that keeps state, so these need Clang.
+
+@tag("native")
+test "a connection can be added, renamed, listed, and removed" {
+    provide { Store } {
+        let local = connection.manage.add("Local")?
+        let staging = connection.manage.add("Staging")?
+        let laptop = connection.manage.rename(local.id, "Laptop")?
+        assert laptop.id == local.id
+        let saved = connection.manage.list()?
+        assert saved.len() == 2
+        assert saved.contains(laptop)
+        assert saved.contains(staging)
+        connection.manage.remove(laptop.id)?
+        assert connection.manage.list()? == [staging]
+    }
+}
+
+@tag("native")
+test "each store starts empty" {
+    provide { Store } {
+        let _ = connection.manage.add("Local")?
+    }
+    provide { Store } {
+        assert connection.manage.list()?.is_empty()
+    }
+}

@@ -12,7 +12,7 @@
 </div>
 
 > [!IMPORTANT]
-> **The project is at its starting point.** This repository contains only the project skeleton: there are no features and no downloadable release yet.
+> **The project is at its starting point.** This repository contains the project skeleton and its first internal packages: there are no usable features and no downloadable release yet.
 > macOS, Windows, and Linux are the target platforms; none of them is supported yet.
 > Anything that has not been decided is marked _To be determined_.
 
@@ -49,7 +49,7 @@ Databases built on other models, such as documents or key-value pairs.
 | :--- | :--- |
 | **Target platforms** | macOS, Windows, and Linux (not available yet) |
 | **Target database types** | SQL and NoSQL |
-| **Source code** | Project skeleton only |
+| **Source code** | Project skeleton and first internal packages |
 | **First release** | _To be determined_ |
 | **Technologies used** | [Blood](https://blood-lang.org), an early pre-alpha language |
 | **License** | [MIT](LICENSE) |
@@ -304,7 +304,7 @@ cd OpenDBTable
 | **Required tools** | The Blood compiler, on [a platform it supports](https://github.com/anomalyco/blood/blob/v0.0.28/README.md#get-started) |
 | **Building and running** | `blood check`, then `blood run opendbtable.main` |
 | **Tests** | `blood test` |
-| **Code architecture** | [First proposal](docs/architecture.md), to be validated |
+| **Code architecture** | [Clean Architecture](docs/architecture.md) |
 
 ## Security
 

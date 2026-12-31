@@ -1,0 +1,45 @@
+namespace connection.memory
+
+/// The saved connections themselves, apart from the lock that `Store` puts around them.
+pub struct Records {
+    priv last_id: u64 = 0
+    priv profiles: Vec<connection.Profile> = []
+}
+
+pub fn Records.new() -> Records {
+    Records {}
+}
+
+/// Ids count up and are never given twice, even after a removal.
+pub fn Records.add(mut r: Records, name: connection.Name) -> connection.Profile {
+    r.last_id += 1
+    let profile = connection.Profile {
+        id: connection.Id { value: "memory-${r.last_id}" }
+        name: name.clone()
+    }
+    r.profiles.push(profile.clone())
+    profile
+}
+
+pub fn Records.get(r: Records, id: connection.Id) -> connection.Profile fails { connection.manage.Error } {
+    r.profiles[r.index_of(id)?].clone()
+}
+
+pub fn Records.list(r: Records) -> Vec<connection.Profile> {
+    r.profiles.clone()
+}
+
+pub fn Records.save(mut r: Records, profile: connection.Profile) fails { connection.manage.Error } {
+    let i = r.index_of(profile.id)?
+    r.profiles[i] = profile.clone()
+}
+
+pub fn Records.remove(mut r: Records, id: connection.Id) fails { connection.manage.Error } {
+    let _ = r.index_of(id)?
+    r.profiles.retain { p => p.id != id }
+}
+
+priv fn Records.index_of(r: Records, id: connection.Id) -> u64 fails { connection.manage.Error } {
+    let .Some(i) = r.profiles.find_index({ p => p.id == id }) else { fail .NotFound { id: id.clone() } }
+    i
+}

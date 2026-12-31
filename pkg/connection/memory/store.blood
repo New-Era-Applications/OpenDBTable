@@ -1,0 +1,29 @@
+namespace connection.memory
+
+/// A `connection.manage.Store` that starts empty and lasts as long as its `provide` block.
+pub layer Store: connection.manage.Store {
+    let records: std.sync.Shared<std.sync.Mutex<Records>> = std.sync.Shared.new_mutex<Records>(Records.new())
+
+    fn add(name: connection.Name) -> connection.Profile fails { connection.manage.Error } {
+        records.with_mutex() { mut r => r.add(name) }
+    }
+
+    fn get(id: connection.Id) -> connection.Profile fails { connection.manage.Error } {
+        let found = records.with_mutex() { mut r => try r.get(id) }
+        found?
+    }
+
+    fn list() -> Vec<connection.Profile> fails { connection.manage.Error } {
+        records.with_mutex() { mut r => r.list() }
+    }
+
+    fn save(profile: connection.Profile) fails { connection.manage.Error } {
+        let saved = records.with_mutex() { mut r => try r.save(profile) }
+        saved?
+    }
+
+    fn remove(id: connection.Id) fails { connection.manage.Error } {
+        let removed = records.with_mutex() { mut r => try r.remove(id) }
+        removed?
+    }
+}
